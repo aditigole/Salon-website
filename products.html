@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blend Studio - Products</title>
+<meta charset="UTF-8">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background-image:url("images/bg7.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+/* Header */
+
+header{
+padding:20px;
+font-size:30px;
+font-weight:bold;
+font-family:'Playfair Display', serif;
+}
+
+/* Navbar */
+
+nav{
+background-color: rgb(95,5,20);
+padding:10px;
+}
+
+nav a{
+color:wheat;
+text-decoration:none;
+margin:0 20px;
+font-size:18px;
+}
+
+nav a:hover{
+color:gold;
+}
+
+/* Product Cards */
+
+.product-card{
+transition:0.3s;
+cursor:pointer;
+}
+
+.product-card:hover{
+transform:scale(1.05);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+
+footer{
+margin-top:40px;
+padding:15px;
+background-color:#111;
+color:white;
+}
+.card-img-top{
+height:220px;
+object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Blend Studio
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="review.html">Reviews</a>
+<a href="products.html">Products</a>
+</nav>
+
+<div class="container my-5">
+
+<h2 class="mb-5">Our Product Categories</h2>
+
+<div class="row g-4">
+
+<!-- Skin / Face -->
+<div class="col-md-3">
+<a href="face.html" style="text-decoration:none;">
+<div class="card product-card shadow">
+<img src="images/skin.jpg" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Skin Products</h5>
+<p class="text-muted">Facial and skincare products</p>
+</div>
+</div>
+</a>
+</div>
+
+<!-- Hair -->
+<div class="col-md-3">
+<a href="hair.html" style="text-decoration:none;">
+<div class="card product-card shadow">
+<img src="images/hair.jpg" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Hair Products</h5>
+<p class="text-muted">Professional hair care products</p>
+</div>
+</div>
+</a>
+</div>
+
+<!-- Body -->
+<div class="col-md-3">
+<a href="body.html" style="text-decoration:none;">
+<div class="card product-card shadow">
+<img src="images/body.jpg" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Body Products</h5>
+<p class="text-muted">Body care and spa products</p>
+</div>
+</div>
+</a>
+</div>
+
+<!-- Nails -->
+<div class="col-md-3">
+<a href="nails.html" style="text-decoration:none;">
+<div class="card product-card shadow">
+<img src="images/nails.jpg" class="card-img-top">
+<div class="card-body">
+<h5 class="card-title">Nail Products</h5>
+<p class="text-muted">Manicure and nail care products</p>
+</div>
+</div>
+</a>
+</div>
+
+</div>
+
+<footer>
+2026 Blend Studio
+</footer>
+
+</body>
+</html>

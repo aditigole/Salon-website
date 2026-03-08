@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blend Studio - Reviews</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-image: url("images/bg7.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        header {
+            padding: 20px;
+            font-size: 30px;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav {
+            background-color: rgb(95, 5, 20);
+            padding: 10px;
+        }
+
+        nav a {
+            color: wheat;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: gold;
+        }
+
+        .review-card {
+            margin: 20px auto;
+            width: 70%;
+            border-radius: 15px;
+        }
+
+        .stars {
+            color: gold;
+            font-size: 20px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            background-color: #111;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Blend Studio</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="review.html">Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="products.html">Products</a>
+    <a href="gallery.html">Gallery</a>
+
+</nav>
+
+<div class="container my-5">
+
+    <h2 class="text-dark mb-4">Customer Reviews</h2>
+
+    <!-- Review Form -->
+    <div class="card review-card shadow p-4">
+        <h4>Add Your Review</h4>
+
+        <input type="text" id="name" class="form-control mb-3" placeholder="Your Name">
+
+        <textarea id="message" class="form-control mb-3" placeholder="Write your review"></textarea>
+
+        <select id="rating" class="form-select mb-3">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+
+        <button class="btn btn-dark" onclick="addReview()">Submit Review</button>
+    </div>
+
+    <!-- Reviews Display Section -->
+    <div id="reviewSection"></div>
+
+</div>
+
+<footer>
+    © 2026 Blend Studio
+</footer>
+
+<script>
+window.onload = function() {
+    loadReviews();
+};
+
+function addReview() {
+    let name = document.getElementById("name").value;
+    let message = document.getElementById("message").value;
+    let rating = document.getElementById("rating").value;
+
+    if (name === "" || message === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let review = {
+        name: name,
+        message: message,
+        rating: rating
+    };
+
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    reviews.push(review);
+    localStorage.setItem("reviews", JSON.stringify(reviews));
+
+    displayReview(review);
+
+    document.getElementById("name").value = "";
+    document.getElementById("message").value = "";
+    document.getElementById("rating").value = "5";
+}
+
+function loadReviews() {
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    reviews.forEach(displayReview);
+}
+
+function displayReview(review) {
+    let stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+    let reviewHTML = `
+        <div class="card review-card shadow">
+            <div class="card-body">
+                <h5>${review.name}</h5>
+                <div class="stars">${stars}</div>
+                <p>${review.message}</p>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("reviewSection").innerHTML += reviewHTML;
+}
+</script>
+</body>
+</html>
